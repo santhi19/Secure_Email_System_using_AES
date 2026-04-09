@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Email System</title>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<!-- CryptoJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js">
+</script>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #87CEEB;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        padding-top: 40px;
+    }
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    .email-box {
+        width: 500px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+    .header {
+        background: #007bff;
+        color: white;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .content {
+        padding: 20px;
+    }
+    label {
+        font-size: 14px;
+        color: #555;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+    textarea {
+        height: 120px;
+        resize: none;
+    }
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+    }
+    button {
+        width: 48%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .encrypt {
+        background: #28a745;
+    }
+    .decrypt {
+        background: #dc3545;
+    }
+    .output {
+        margin-top: 15px;
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 8px;
+        min-height: 60px;
+        word-wrap: break-word;
+    }
+</style>
+</head>
+<body>
+<h1>🔐 Secure Email System</h1>
+<div class="email-box">
+    <div class="header">📧 Compose Email</div>
+    <div class="content">
+        <label>To</label>
+        <input type="text" placeholder="recipient@email.com">
+        <label>Subject</label>
+        <input type="text" placeholder="Enter subject">
+        <label>Message</label>
+        <textarea id="message" placeholder="Type your email..."></textarea>
+        <label>Secret Key</label>
+        <input type="text" id="key" placeholder="Enter key">
+        <div class="buttons">
+            <button class="encrypt" onclick="encryptMessage()">Encrypt</button>
+            <button class="decrypt" onclick="decryptMessage()">Decrypt</button>
+        </div>
+        <div class="output" id="output">Output will appear here...</div>
+    </div>
+</div>
+<script>
+function encryptMessage() {
+    let msg = document.getElementById("message").value;
+    let key = document.getElementById("key").value;
+    if(msg === "" || key === "") {
+        alert("Enter message and key!");
+        return;
+    }
+    let encrypted = CryptoJS.AES.encrypt(msg, key).toString();
+    document.getElementById("output").innerText = encrypted;
+}
+function decryptMessage() {
+    let encrypted = document.getElementById("output").innerText;
+    let key = document.getElementById("key").value;
+    try {
+        let bytes = CryptoJS.AES.decrypt(encrypted, key);
+        let original = bytes.toString(CryptoJS.enc.Utf8);
+        if(original === "") {
+            alert("Wrong Key!");
+        } else {
+            document.getElementById("output").innerText = original;
+        }
+    } catch {
+        alert("Decryption Error!");
+    }
+}
+</script>
+</body>
+</html>
